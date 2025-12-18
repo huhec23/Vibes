@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Vibes</string>
+    <string name="welcome_message">Encuentra tu Vibe</string>
+    <string name="tagline">Nunca vayas solo a un concierto</string>
+</resources>
