@@ -13,7 +13,8 @@ import androidx.navigation.navArgument
 import com.example.vibes.ui.screens.auth.LoginScreen
 import com.example.vibes.ui.screens.auth.SignUpScreen
 import com.example.vibes.ui.screens.SplashScreen
-import com.example.vibes.ui.screens.home.HomeScreen
+import com.example.vibes.ui.screens.MainScreen
+import com.example.vibes.ui.screens.concert.EnhancedConcertDetailScreen
 import com.example.vibes.viewmodel.AuthViewModel
 
 @Composable
@@ -25,7 +26,7 @@ fun NavGraph(
 
     // Determinar ruta inicial según estado de autenticación
     val startDestination = if (authState.isAuthenticated) {
-        Screen.Home.route
+        Screen.Main.route
     } else {
         Screen.Splash.route
     }
@@ -52,7 +53,7 @@ fun NavGraph(
                     navController.navigate(Screen.SignUp.route)
                 },
                 onNavigateToHome = {
-                    navController.navigate(Screen.Home.route) {
+                    navController.navigate(Screen.Main.route) {
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }
                 },
@@ -66,7 +67,7 @@ fun NavGraph(
                     navController.popBackStack()
                 },
                 onNavigateToHome = {
-                    navController.navigate(Screen.Home.route) {
+                    navController.navigate(Screen.Main.route) {
                         popUpTo(Screen.SignUp.route) { inclusive = true }
                     }
                 },
@@ -74,27 +75,33 @@ fun NavGraph(
             )
         }
 
-        // Home (temporal - crearemos después)
-        composable(Screen.Home.route) {
-            HomeScreen(
+        // Main Screen with Bottom Navigation
+        composable(Screen.Main.route) {
+            MainScreen(
                 onNavigateToConcertDetail = { concertId ->
                     navController.navigate(Screen.ConcertDetail.createRoute(concertId))
                 },
-                onNavigateToProfile = {
-                    navController.navigate(Screen.MyProfile.route)
+                onLogout = {
+                    authViewModel.signOut()
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
             )
         }
 
-        // Concert Detail (temporal)
+        // Concert Detail (Enhanced)
         composable(
             route = Screen.ConcertDetail.route,
             arguments = listOf(
                 navArgument("concertId") { type = NavType.StringType }
             )
-        ) {
-            // ConcertDetailScreen() // Lo crearemos después
-            androidx.compose.material3.Text("Concert Detail - Coming Soon")
+        ) { backStackEntry ->
+            val concertId = backStackEntry.arguments?.getString("concertId") ?: ""
+            EnhancedConcertDetailScreen(
+                concertId = concertId,
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
 
         // People List (temporal)

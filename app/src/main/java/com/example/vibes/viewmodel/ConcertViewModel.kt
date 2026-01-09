@@ -58,6 +58,29 @@ class ConcertViewModel(
         loadConcertDetails(concert.id)
     }
 
+    // Cargar concierto por ID desde Firestore
+    fun loadConcertById(concertId: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+
+            when (val result = concertRepository.getConcertById(concertId)) {
+                is Result.Success -> {
+                    selectConcert(result.data)
+                    _uiState.update { it.copy(isLoading = false) }
+                }
+                is Result.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = result.exception.message
+                        )
+                    }
+                }
+                is Result.Loading -> {}
+            }
+        }
+    }
+
     // Cargar detalles del concierto (asistentes, etc.)
     private fun loadConcertDetails(concertId: String) {
         viewModelScope.launch {

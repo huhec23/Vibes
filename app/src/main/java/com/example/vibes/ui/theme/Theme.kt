@@ -11,74 +11,74 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = VibePurple,
-    onPrimary = Color.White,
-    primaryContainer = VibePurple.copy(alpha = 0.3f),
-    onPrimaryContainer = VibePurple,
+    primary = ElectricYellow,
+    onPrimary = Color.Black,
+    primaryContainer = ElectricYellow.copy(alpha = 0.2f),
+    onPrimaryContainer = ElectricYellow,
 
-    secondary = VibePink,
-    onSecondary = Color.White,
-    secondaryContainer = VibePink.copy(alpha = 0.3f),
-    onSecondaryContainer = VibePink,
+    secondary = ElectricYellow,
+    onSecondary = Color.Black,
+    secondaryContainer = ElectricYellow.copy(alpha = 0.2f),
+    onSecondaryContainer = ElectricYellow,
 
-    tertiary = VibeCyan,
+    tertiary = ElectricYellow,
     onTertiary = Color.Black,
-    tertiaryContainer = VibeCyan.copy(alpha = 0.3f),
-    onTertiaryContainer = VibeCyan,
+    tertiaryContainer = ElectricYellow.copy(alpha = 0.2f),
+    onTertiaryContainer = ElectricYellow,
 
-    background = VibeDarkBackground,
+    background = Color.Black,
     onBackground = Color.White,
 
-    surface = VibeDarkSurface,
+    surface = Color(0xFF0A0A0A),
     onSurface = Color.White,
-    surfaceVariant = VibeDarkSurfaceVariant,
+    surfaceVariant = Color(0xFF1A1A1A),
     onSurfaceVariant = Gray400,
 
-    error = Color(0xFFFF5252),
+    error = ErrorRed,
     onError = Color.White,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = VibePurple,
+    primary = NeonPurple,
     onPrimary = Color.White,
-    primaryContainer = VibePurple.copy(alpha = 0.1f),
-    onPrimaryContainer = VibePurple,
+    primaryContainer = NeonPurple.copy(alpha = 0.1f),
+    onPrimaryContainer = NeonPurple,
 
-    secondary = VibePink,
+    secondary = NeonPink,
     onSecondary = Color.White,
-    secondaryContainer = VibePink.copy(alpha = 0.1f),
-    onSecondaryContainer = VibePink,
+    secondaryContainer = NeonPink.copy(alpha = 0.1f),
+    onSecondaryContainer = NeonPink,
 
-    tertiary = VibeCyan,
+    tertiary = ElectricCyan,
     onTertiary = Color.White,
-    tertiaryContainer = VibeCyan.copy(alpha = 0.1f),
-    onTertiaryContainer = VibeCyan,
+    tertiaryContainer = ElectricCyan.copy(alpha = 0.1f),
+    onTertiaryContainer = ElectricCyan,
 
-    background = VibeLightBackground,
+    background = LightBackground,
     onBackground = Gray900,
 
-    surface = VibeLightSurface,
+    surface = LightSurface,
     onSurface = Gray900,
-    surfaceVariant = VibeLightSurfaceVariant,
+    surfaceVariant = LightSurfaceVariant,
     onSurfaceVariant = Gray600,
 
-    error = Color(0xFFD32F2F),
+    error = ErrorRed,
     onError = Color.White,
 )
 
 @Composable
 fun VibesTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = true, // SIEMPRE modo oscuro
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val colorScheme = DarkColorScheme // SIEMPRE usar tema oscuro
 
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.background.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+            window.statusBarColor = Color.Black.toArgb()
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
         }
     }
 
